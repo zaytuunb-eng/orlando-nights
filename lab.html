@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DragRaceSim | Quarter-mile test</title>
+  <script type="module" crossorigin src="./assets/lab-Zut-ckRR.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/units-Dw7dXkS9.js">
+  <link rel="stylesheet" crossorigin href="./assets/lab-3lA6Txn4.css">
+</head>
+<body>
+<main>
+  <header><strong><i>///</i> DragRaceSim</strong><span>ORLANDO &nbsp; / &nbsp; TEST STRIP 01</span></header>
+  <section><h1>Quarter-mile test</h1><b id="state" role="status">Loading</b></section>
+  <div id="track" aria-label="Side view of the test strip"></div>
+  <article>
+    <div>Elapsed time<output id="time">0.000 s</output></div>
+    <div>Distance<output id="feet">0.0 ft</output></div>
+    <div>Speed<output id="mph">0.0 mph</output></div>
+    <div>Engine RPM<output id="rpm">0</output></div>
+    <div>Wheel RPM<output id="wheel">0</output></div>
+  </article>
+  <div class="dash">
+    <span>Gear <strong id="gear">1</strong></span>
+    <div><div id="tach"></div><span id="scale"></span></div>
+    <span id="cue">Shift</span>
+    <button id="down" disabled>↓ Down</button><button id="up" disabled>↑ Up</button>
+  </div>
+  <footer>
+    <button id="start" disabled>Start run &nbsp; ▶</button><button id="reset" disabled>Reset</button>
+    <label>Transmission <select id="box"><option value="manual">Manual</option><option value="automatic">Automatic</option><option value="fixed">Fixed gear</option></select></label>
+    <label>Shift (ms) <input id="delay" type="number" min="0" max="2000" step="5" value="250" required></label>
+    <aside id="acceleration"></aside>
+  </footer>
+  <fieldset>
+    <label>Vehicle mass (lb)<input id="mass" type="number" min="1" step="any" required></label>
+    <label><span id="torqueLabel">Engine torque (lb-ft)</span><input id="torque" type="number" min="0.001" step="any" required></label>
+    <label>Redline (RPM)<input id="redline" type="number" min="1" value="7000" required></label>
+    <label>Final drive<input id="final" type="number" min="0.001" step="any" required></label>
+    <label>Efficiency (%)<input id="efficiency" type="number" min="0.001" max="100" step="any" required></label>
+    <label>Tire radius (in)<input id="radius" type="number" min="0.001" step="any" required></label>
+    <div class="presets"><button id="stock">16 s calibration</button>
+      <button id="example">147.51 lb-ft example</button>
+      <button id="tune">Street curve</button></div>
+    <aside id="drive"></aside>
+  </fieldset>
+  <div class="dyno">
+    <div class="dynoHead"><h2>Engine dyno</h2><span id="mode"></span></div>
+    <div class="dynoGrid">
+      <div>
+        <div class="peaks"><strong id="tPeak"></strong><strong id="pPeak"></strong></div>
+        <svg id="plot" viewBox="0 0 700 268" role="img" aria-label="Crank torque and horsepower versus engine RPM"></svg>
+        <input type="range" id="inspect" aria-label="Inspect engine RPM" step="1">
+        <div id="reading"></div>
+      </div>
+      <fieldset id="editor">
+        <legend>Full-throttle curve</legend>
+        <div class="point"><span>RPM</span><span>lb-ft</span></div>
+        <div id="points"></div>
+        <small id="hint"></small>
+      </fieldset>
+    </div>
+  </div>
+  <fieldset class="gears">
+    <h2>Transmission</h2>
+    <p>Street curve starts in first. Use ↑ / ↓ to shift manually or choose Automatic. Select Fixed gear to test one ratio. Constant-torque presets always use one gear without a limiter.</p>
+    <table>
+      <thead><tr><th>Run in</th><th>Ratio</th><th>At redline</th><th>After upshift</th><th>RPM drop</th></tr></thead>
+      <tbody id="ratios"></tbody>
+    </table>
+  </fieldset>
+</main>
+</body></html>
